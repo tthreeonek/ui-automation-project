@@ -1,0 +1,15 @@
+Команда: mvn -B -Pmobile test -Dandroid.device.name=emulator-5554 -Dandroid.udid=emulator-5554
+Окружение: Ubuntu 26.04 LTS (VPS), Android Emulator emulator-5554 (Android 15 / API 35), org.wikipedia 50619, Appium 2.19.0, UiAutomator2 4.2.9, OpenJDK 21.0.13.1, Maven 3.9.12
+Результат TestNG/Surefire: tests=4, failures=0, errors=0, skipped=0, time=84.952 s
+
+Пройденные проверки:
+  PASSED: ru.t31k.automation.mobile.tests.WikipediaAndroidTest.mainScreenIsDisplayed
+  PASSED: ru.t31k.automation.mobile.tests.WikipediaAndroidTest.searchFieldIsAvailable
+  PASSED: ru.t31k.automation.mobile.tests.WikipediaAndroidTest.searchReturnsExpectedArticle
+  PASSED: ru.t31k.automation.mobile.tests.WikipediaAndroidTest.articleCanBeScrolledToHistory
+
+Фрагмент вывода Maven:
+  [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 84.95 s -- in TestSuite
+  [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+  [INFO] BUILD SUCCESS
+  [INFO] Total time:  01:37 min

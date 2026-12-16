@@ -1,0 +1,17 @@
+Команда: mvn -B clean test "-Dweb.proxy=socks5://127.0.0.1:1080"
+Окружение: Windows 11, Google Chrome 159.0.8154.59, ChromeDriver 159.0.8154.107, JDK 21.0.12.1, Maven 3.9.9
+Результат TestNG/Surefire: tests=6, failures=0, errors=0, skipped=0, time=13.937 s
+
+Пройденные проверки:
+  PASSED: ru.t31k.automation.web.tests.WikipediaWebTest.homePageDisplaysMainElements (0.91 s)
+  PASSED: ru.t31k.automation.web.tests.WikipediaWebTest.mainMenuOpensContentsPage (2.305 s)
+  PASSED: ru.t31k.automation.web.tests.WikipediaWebTest.searchFieldAcceptsAndClearsText (1.521 s)
+  PASSED: ru.t31k.automation.web.tests.WikipediaWebTest.searchOpensExpectedArticle[Selenium (software), Selenium_(software)](1) (2.085 s)
+  PASSED: ru.t31k.automation.web.tests.WikipediaWebTest.searchOpensExpectedArticle[Appium, Appium](2) (1.484 s)
+  PASSED: ru.t31k.automation.web.tests.WikipediaWebTest.seleniumArticleHasContentsAndHistorySection (0.809 s)
+
+Фрагмент вывода Maven:
+  [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.94 s -- in TestSuite
+  [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+  [INFO] BUILD SUCCESS
+  [INFO] Total time:  18.822 s

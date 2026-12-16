@@ -1,0 +1,17 @@
+Команда: mvn -B clean test
+Окружение: Ubuntu 26.04 LTS (VPS), Google Chrome 159.0.8154.107, ChromeDriver 159.0.8154.107, OpenJDK 21.0.13.1, Maven 3.9.12
+Результат TestNG/Surefire: tests=6, failures=0, errors=0, skipped=0, time=25.311 s
+
+Пройденные проверки:
+  PASSED: ru.t31k.automation.web.tests.WikipediaWebTest.homePageDisplaysMainElements (1.25 s)
+  PASSED: ru.t31k.automation.web.tests.WikipediaWebTest.mainMenuOpensContentsPage (3.29 s)
+  PASSED: ru.t31k.automation.web.tests.WikipediaWebTest.searchFieldAcceptsAndClearsText (2.766 s)
+  PASSED: ru.t31k.automation.web.tests.WikipediaWebTest.searchOpensExpectedArticle[Selenium (software), Selenium_(software)](1) (3.216 s)
+  PASSED: ru.t31k.automation.web.tests.WikipediaWebTest.searchOpensExpectedArticle[Appium, Appium](2) (2.935 s)
+  PASSED: ru.t31k.automation.web.tests.WikipediaWebTest.seleniumArticleHasContentsAndHistorySection (1.732 s)
+
+Фрагмент вывода Maven:
+  [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.31 s -- in TestSuite
+  [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+  [INFO] BUILD SUCCESS
+  [INFO] Total time:  33.510 s

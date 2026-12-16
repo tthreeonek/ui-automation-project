@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Android-тесты Wikipedia" parallel="false" verbose="2">
+    <test name="Wikipedia: главный экран, поисковая строка и статья">
+        <classes>
+            <class name="ru.t31k.automation.mobile.tests.WikipediaAndroidTest">
+                <methods>
+                    <include name="mainScreenIsDisplayed"/>
+                    <include name="searchFieldIsAvailable"/>
+                    <include name="searchReturnsExpectedArticle"/>
+                    <include name="articleCanBeScrolledToHistory"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>ru.t31k</groupId>
+    <artifactId>ui-automation-project</artifactId>
+    <version>1.0.0</version>
+    <name>UI Automation: Selenium и Appium</name>
+    <description>Учебный проект UI-автотестов Wikipedia для веба и Android</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>17</maven.compiler.release>
+        <selenium.version>4.33.0</selenium.version>
+        <testng.version>7.11.0</testng.version>
+        <appium.version>9.4.0</appium.version>
+        <webdrivermanager.version>6.2.0</webdrivermanager.version>
+        <testng.suiteXmlFile>src/test/resources/testng-web.xml</testng.suiteXmlFile>
+        <web.base.url>https://en.wikipedia.org</web.base.url>
+        <web.proxy></web.proxy>
+        <appium.url>http://127.0.0.1:4723</appium.url>
+        <android.app.package>org.wikipedia</android.app.package>
+        <android.app.activity>org.wikipedia.main.MainActivity</android.app.activity>
+        <android.device.name>Android Emulator</android.device.name>
+        <android.udid>emulator-5554</android.udid>
+        <android.system.port>8200</android.system.port>
+        <web.headless>true</web.headless>
+        <maven.test.failure.ignore>false</maven.test.failure.ignore>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>${selenium.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.appium</groupId>
+            <artifactId>java-client</artifactId>
+            <version>${appium.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.github.bonigarcia</groupId>
+            <artifactId>webdrivermanager</artifactId>
+            <version>${webdrivermanager.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
+                <configuration><release>${maven.compiler.release}</release></configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.3</version>
+                <configuration>
+                    <suiteXmlFiles><suiteXmlFile>${testng.suiteXmlFile}</suiteXmlFile></suiteXmlFiles>
+                    <systemPropertyVariables>
+                        <web.base.url>${web.base.url}</web.base.url>
+                        <web.proxy>${web.proxy}</web.proxy>
+                        <web.headless>${web.headless}</web.headless>
+                        <appium.url>${appium.url}</appium.url>
+                        <android.app.package>${android.app.package}</android.app.package>
+                        <android.app.activity>${android.app.activity}</android.app.activity>
+                        <android.device.name>${android.device.name}</android.device.name>
+                        <android.udid>${android.udid}</android.udid>
+                        <android.system.port>${android.system.port}</android.system.port>
+                    </systemPropertyVariables>
+                    <trimStackTrace>false</trimStackTrace>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <profile>
+            <id>mobile</id>
+            <properties><testng.suiteXmlFile>src/test/resources/testng-mobile.xml</testng.suiteXmlFile></properties>
+        </profile>
+    </profiles>
+</project>
